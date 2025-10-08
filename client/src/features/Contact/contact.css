@@ -1,0 +1,145 @@
+.contact-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  margin-top: -200px;
+  z-index: 5;
+}
+
+.contact-overlay {
+  background: rgba(255, 255, 255, 0.9);
+  width: 85%;
+  max-width: 1000px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  transition: all 0.4s ease-in-out;
+  animation: fadeIn 1s ease;
+}
+
+.contact-content {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 30px;
+  justify-content: space-between;
+  transition: transform 0.4s ease-in-out;
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 300px;
+  margin-right: 20px;
+  transition: transform 0.4s ease-in-out;
+}
+
+.contact-form h2 {
+  margin-bottom: 20px;
+  color: #003366;
+  font-weight: 600;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.contact-form textarea{
+  margin-top: .3rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #28a745;
+  box-shadow: 0 0 5px rgba(40, 167, 69, 0.4);
+}
+
+.contact-form button {
+  background-color: #28a745;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.contact-form button:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 280px;
+  transition: transform 0.4s ease-in-out;
+}
+
+.contact-info h3 {
+  color: #003366;
+  margin-bottom: 5px;
+}
+
+.contact-info p {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.map-container {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.4s ease-in-out;
+}
+
+.map-container iframe {
+  border-radius: 10px;
+}
+
+/* ✨ Hover transitions */
+.contact-content:hover .contact-form {
+  transform: translateY(-5px);
+}
+
+.contact-content:hover .contact-info {
+  transform: translateY(-5px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .contact-content {
+    flex-direction: column;
+  }
+  .contact-form,
+  .contact-info {
+    margin-right: 0;
+  }
+}

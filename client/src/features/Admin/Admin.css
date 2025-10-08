@@ -1,0 +1,122 @@
+.admin-dashboard {
+  padding: 3rem 6%;
+  background: #121212;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: #e0e0e0;
+}
+
+.admin-dashboard h1 {
+  font-size: 2.4rem;
+  margin-bottom: 2rem;
+  color: #f5f5f5;
+  font-weight: 700;
+}
+
+/* Toggle Buttons */
+.admin-toggle {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.admin-toggle button {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: #2a2a2a;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #ccc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.admin-toggle button.active {
+  background: #00ffae;
+  color: #121212;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Sections */
+.admin-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #00ffae;
+  font-weight: 600;
+}
+
+.admin-msg-list,
+.admin-user-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  background-color: #1e1e1e;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Cards */
+.admin-msg-card,
+.admin-user-card {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+}
+
+.admin-msg-card:hover,
+.admin-user-card:hover {
+  transform: translateY(-4px);
+}
+
+.admin-msg-card h4,
+.admin-user-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #f0f0f0;
+}
+
+.admin-msg-card p,
+.admin-user-card p {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  color: #ccc;
+}
+
+/* Form Elements */
+textarea,
+select {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #444;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+  resize: vertical;
+}
+
+/* Buttons */
+button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: #00ffae;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #121212;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #00e6a0;
+}
