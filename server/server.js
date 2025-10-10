@@ -1,34 +1,34 @@
-import express from "express"
-import dotenv from "dotenv"
-import cors from "cors"
-import connectDb from "./config/DBconfig.js"
-import UserRoutes from "./routes/UserRoutes.js"
-import MessageRoutes from "./routes/MessageRoutes.js"
+import express from "express";
+import dotenv from "dotenv";
+import cors from "cors";
+import pool from "./config/DBconfig.js";
+import UserRoutes from "./routes/userRoutes.js"
+import ProductRoutes from "./routes/productRoutes.js"
+import createTables from "./data/createUserTable.js";
+import MessageRoutes from "./routes/messageRoutes.js"
 
-//env configuration
+//configuring environmental variables
 dotenv.config();
-
-//database configuration
-connectDb();
 
 const app = express();
 
-//cors configuration
-app.use(
-    cors({
-        origin:"http://localhost:5173",
-        credentials:true,
-        methods:["GET", "POST", "PUT", "DELETE"],
-    })
-)
-
-//json configurtion
+//configuring json
 app.use(express.json());
 
+//configuring cors
+app.use(cors());
+
 //routes
-app.use('/user',UserRoutes);
-app.use('/message',MessageRoutes);
+app.use('/api/user',UserRoutes);
+app.use('/api/product',ProductRoutes);
+app.use('/api/message',MessageRoutes);
+
+//static file
+app.use("/uploads", express.static("uploads"));
 
 const PORT = process.env.PORT;
 
-app.listen(PORT, ()=>{console.log(`Server is running on http://localhost:${PORT}`)})
+//create tables
+createTables();
+
+app.listen(PORT,()=>{console.log(`server is running on http://localhost:${PORT}`)});

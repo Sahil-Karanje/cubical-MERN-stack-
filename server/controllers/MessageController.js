@@ -1,66 +1,72 @@
-import Message from "../models/Message.js";
+import {
+  createMessageService,
+  getAllMessagesService,
+  sendReplyService,
+} from "../services/messageServices.js";
 
-export const addMessage = async (req, res) => {
+// ✅ Create message
+export const createMessage = async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
-    const userId = req.user.id;
-    const newMessage = await Message.create({
+    const userId = req.user.id; // from protect middleware
+
+    const newMessage = await createMessageService({
       name,
       email,
       subject,
       message,
       userId,
-      reply:""
     });
 
     res.status(201).json({
-      message: "Message added successfully!",
-      Message: {
-        id: newMessage._id,
-        name: newMessage.name,
-        email: newMessage.email,
-        subject: newMessage.subject,
-        message: newMessage.message,
-      },
+      success: true,
+      message: "Message sent successfully",
+      data: newMessage,
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res
+      .status(500)
+      .json({ success: false, message: "Server error", error: error.message });
   }
 };
 
-export const getMessages = async (req, res) => {
-  try {
-    const userId = req.user.id;
-    const messageData = await Message.find({ userId });
-    if (!messageData) res.status(401).json({ message: "no messages found" });
-
-    res.status(200).json({ messageData: messageData });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-
+// Get all messages (admin only)
 export const getAllMessages = async (req, res) => {
   try {
-    const messageData = await Message.find();
-    if (!messageData) res.status(401).json({ message: "no messages found" });
-
-    res.status(200).json({ messageData: messageData });
+    const messages = await getAllMessagesService();
+    res.status(200).json({
+      success: true,
+      data: messages,
+    });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res
+      .status(500)
+      .json({ success: false, message: "Server error", error: error.message });
   }
 };
 
+// Send reply
 export const sendReply = async (req, res) => {
-  const { reply } = req.body;
   try {
-    const updatedMsg = await Message.findByIdAndUpdate(
-      req.params.id,
-      { reply },
-      { new: true }
-    );
-    res.json(updatedMsg);
-  } catch (err) {
-    res.status(500).json({ message: "Server error" });
+    const { reply } = req.body;
+    const { id } = req.params; // message id
+
+    const updatedMessage = await sendReplyService(id, reply);
+
+    if (!updatedMessage) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Message not found" });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Reply sent successfully",
+      data: updatedMessage,
+    });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Server error", error: error.message });
   }
 };

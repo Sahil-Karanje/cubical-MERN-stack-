@@ -1,13 +1,12 @@
-import mongoose from "mongoose";
+import pg from "pg";
+const { Pool } = pg;
 
-const connectDb = async ()=>{
-    try {
-        const conn = await mongoose.connect(process.env.MONGO_URI)
-        .then(()=>console.log("MongoDB Connected ✅"));
-    } catch (error) {
-        console.error("DB connection failed ❌", error);
-        process.exit(1);
-    }
-}
+const pool = new Pool({
+  connectionString: "postgres://postgres:Sahil%402004@localhost:5432/postgres",
+});
 
-export default connectDb;
+pool.on("connect", () => {
+  console.log("PostgreSQL is connected");
+});
+
+export default pool;

@@ -2,7 +2,6 @@ import React from "react";
 import "./LandingSections.css";
 import img1 from "../../assets/innovating_the_future.jpeg"
 import img2 from "../../assets/digital_trust.jpeg"
-import img3 from "../../assets/transformation.jpeg"
 
 const LandingSections = () => {
   const sections = [
@@ -15,11 +14,6 @@ const LandingSections = () => {
       title: "Empowering Digital Trust",
       text: "Security and reliability are the cornerstones of our software ecosystem. We ensure every solution is crafted with transparency and trust, empowering users with peace of mind.",
       img: img2, // add image path here
-    },
-    {
-      title: "Driving Intelligent Transformation",
-      text: "We integrate AI-driven insights and automation to help businesses make smarter decisions, accelerate growth, and unlock new possibilities in the digital era.",
-      img: img3, // add image path here
     },
   ];
 

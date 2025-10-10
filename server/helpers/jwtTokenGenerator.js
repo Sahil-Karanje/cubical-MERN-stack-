@@ -1,7 +1,11 @@
 import jwt from "jsonwebtoken";
 
-const generateToken = (userID) => {
-  return jwt.sign({ id: userID }, process.env.JWT_SECRET, { expiresIn: "7d" });
+const generateToken = (userId) => {
+  return jwt.sign(
+    { id: userId },                    // payload
+    process.env.JWT_SECRET || "mysecretkey", // secret key (use env in production)
+    { expiresIn: "30d" }               // token expiry
+  );
 };
 
 export default generateToken;

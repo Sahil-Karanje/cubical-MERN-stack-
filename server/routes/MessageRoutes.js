@@ -1,12 +1,11 @@
 import express from "express";
-import { protect } from "../middlewares/protect.js";
-import { addMessage, getAllMessages, getMessages, sendReply } from "../controllers/MessageController.js";
+import { createMessage, getAllMessages, sendReply } from "../controllers/messageController.js";
+import { protect } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
-router.post('/',protect,addMessage);
-router.get('/',protect,getMessages);
-router.get('/getallmessages',protect,getAllMessages);
-router.put("/reply/:id",sendReply);
+router.post("/", protect, createMessage);          
+router.get("/", protect, getAllMessages);         
+router.put("/:id/reply", protect, sendReply);     
 
 export default router;

@@ -1,9 +1,11 @@
 import Navbar from "../Navbar/Navbar";
 import "./contact.css";
 import bgImage from "../../assets/bg.jpeg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify"
 import axios from "axios"
+import { getProfile } from "../Auth/AuthApi";
+import MapWithMarkers from "../Map/MapWithMarkers";
 
 const Contact = () => {
     const [messageData, setMessageData] = useState({
@@ -12,6 +14,20 @@ const Contact = () => {
         subject: "",
         message: ""
     });
+    const [user, setUser] = useState({});
+
+    useEffect(() => {
+        const fetchProfile = async () => {
+            try {
+                const res = await getProfile();
+                setUser(res.data);
+            } catch (err) {
+                console.error("Failed to fetch profile", err);
+            }
+        };
+
+        fetchProfile();
+    }, []);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -26,7 +42,7 @@ const Contact = () => {
         e.preventDefault();
 
         try {
-            const res = await axios.post("http://localhost:5000/message", messageData,
+            const res = await axios.post("http://localhost:5000/api/message", messageData,
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -59,11 +75,19 @@ const Contact = () => {
                         <form onSubmit={handleSubmit} className="contact-form">
                             <h2>GET IN TOUCH</h2>
                             <div>
-                                <input type="text" name="name" onChange={handleChange} value={messageData.name} placeholder="Name" maxLength={30} required />
-                                <input type="email" name="email" onChange={handleChange} value={messageData.email} placeholder="Email" maxLength={30} required />
+                                <input type="text" name="name" onChange={handleChange} value={messageData.name} placeholder={user.name ? user.name : "name"} maxLength={30} required />
+                                <input type="email" name="email" onChange={handleChange} value={messageData.email} placeholder={user.email ? user.email : "email"} maxLength={30} required />
                                 <input type="text" name="subject" onChange={handleChange} value={messageData.subject} placeholder="Subject" maxLength={30} required />
-                                <textarea placeholder="Message" name="message" onChange={handleChange} value={messageData.message} rows="4" maxLength={300} required></textarea>
+                                <textarea style={{ backgroundColor: "white", color: "black", textAlign: "center" }} placeholder="Message" name="message" onChange={handleChange} value={messageData.message} rows="4" maxLength={300} required></textarea>
                                 <button type="submit">SEND MESSAGE</button>
+                            </div>
+                            <div className="contact_form_belowText">
+                                <h3>We Build Software That Works Like a Team Member!</h3>
+                                <ul>
+                                    <li>From trade execution to client tracking—everything just clicks.</li>
+                                    <li>Let’s discuss how our solutions can make your business run smarter. Get in touch today!</li>
+                                    <li>Want software that truly feels like part of your team? Reach out—we’d love to help!</li>
+                                </ul>
                             </div>
                         </form>
 
@@ -78,15 +102,7 @@ const Contact = () => {
                             <p>+91 9876543210</p>
 
                             <div className="map-container">
-                                <iframe
-                                    title="company-location"
-                                    src="https://www.google.com/maps?q=Gundecha+Onclave+Sakinaka+Mumbai&output=embed"
-                                    width="100%"
-                                    height="200"
-                                    style={{ border: 0 }}
-                                    allowFullScreen=""
-                                    loading="lazy"
-                                ></iframe>
+                                <MapWithMarkers />
                             </div>
                         </div>
                     </div>

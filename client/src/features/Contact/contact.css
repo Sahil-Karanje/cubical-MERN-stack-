@@ -5,7 +5,7 @@
   align-items: center;
   position: relative;
   font-family: "Poppins", sans-serif;
-  margin-top: -200px;
+  margin-top: -130px;
   z-index: 5;
 }
 
@@ -120,6 +120,22 @@
 
 .contact-content:hover .contact-info {
   transform: translateY(-5px);
+}
+
+.contact_form_belowText{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  color: #003366;
+}
+
+.contact_form_belowText ul{
+  color: #5c5c5c;
+  text-align: left;
+  line-height: 1.6rem;
 }
 
 @keyframes fadeIn {

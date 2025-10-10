@@ -6,7 +6,7 @@ import './Admin.css'
 import { toast } from "react-toastify"
 
 const Admin = () => {
-    const [replyText, setReplyText] = useState({});
+    const [replyText, setReplyText] = useState("");
     const [roleUpdates, setRoleUpdates] = useState({});
     const [messages, setMessages] = useState([]);
     const [users, setUsers] = useState([]);
@@ -14,16 +14,17 @@ const Admin = () => {
 
     const handleSendReply = async (msg) => {
         try {
-            await sendReply(msg._id, replyText[msg._id])
+            await sendReply(msg.id, replyText)
             toast.success("Replied sent successfully.")
         } catch (error) {
             console.error("something went wrong:", error);
+            toast.error("Replied not sent.")
         }
     }
-    
+
     const handleUpdateRole = async (user) => {
         try {
-            await updateRole(user._id, roleUpdates[user._id])
+            await updateRole(user.id, roleUpdates[user.id])
             toast.success("Role Updated successfully.")
         } catch (error) {
             console.error("something went wrong:", error);
@@ -34,14 +35,13 @@ const Admin = () => {
         const fetchMessages = async () => {
             try {
                 const messageRes = await getAllMessages();
-                setMessages(messageRes.data.messageData);
+                setMessages(messageRes.data.data);
                 const usersRes = await getAllUsers();
-                setUsers(usersRes.data.users)
+                setUsers(usersRes.data)
             } catch (err) {
                 console.error("Failed to fetch profile", err);
             }
         };
-
         fetchMessages();
     }, []);
 
@@ -76,15 +76,15 @@ const Admin = () => {
                             {messages
                                 .filter((msg) => !msg.reply || msg.reply.trim() === "")
                                 .map((msg) => (
-                                    <div className="admin-msg-card" key={msg._id}>
+                                    <div className="admin-msg-card" key={msg.id}>
                                         <h4>{msg.name} — {msg.email}</h4>
                                         <p><b>Subject:</b> {msg.subject}</p>
                                         <p><b>Message:</b> {msg.message}</p>
 
                                         <textarea
-                                            value={replyText[msg._id] || ""}
+                                            value={replyText || ""}
                                             onChange={(e) =>
-                                                setReplyText({ ...replyText, [msg._id]: e.target.value })
+                                                setReplyText(e.target.value)
                                             }
                                             placeholder="Write a reply..."
                                         ></textarea>
@@ -94,6 +94,7 @@ const Admin = () => {
                                     </div>
                                 ))}
                         </div>
+
                     </section>
                 )}
 
@@ -117,7 +118,7 @@ const Admin = () => {
                                         <option value="admin">Admin</option>
                                     </select>
 
-                                    <button onClick={() => handleUpdateRole(user)}>
+                                    <button onClick={()=>handleUpdateRole(user)}>
                                         Update Role
                                     </button>
                                 </div>

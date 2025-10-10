@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URI = "http://localhost:5000/user";
+const API_URI = "http://localhost:5000/api/user";
 
 export const login = async (credentials) => {
   return await axios.post(`${API_URI}/login`, credentials);
@@ -27,7 +27,7 @@ export const getMessages = async () => {
 };
 
 export const getAllMessages = async () => {
-  return await axios.get(`http://localhost:5000/message/getallmessages`, {
+  return await axios.get(`http://localhost:5000/api/message`, {
     headers: {
       Authorization: `Bearer ${localStorage.getItem("token")}`,
     },
@@ -36,7 +36,7 @@ export const getAllMessages = async () => {
 
 export const sendReply = async (id, reply) => {
   return await axios.put(
-    `http://localhost:5000/message/reply/${id}`,
+    `http://localhost:5000/api/message/${id}/reply`,
     { reply },
     {
       headers: {
@@ -56,8 +56,8 @@ export const logout = () => {
 
 export const updateRole = async (userId, newRole) => {
   return await axios.put(
-    "http://localhost:5000/user/update-role",
-    { userId, newRole },
+    `http://localhost:5000/api/user/role/${userId}`,
+    { newRole },
     {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -68,7 +68,7 @@ export const updateRole = async (userId, newRole) => {
 };
 
 export const getAllUsers = async () => {
-  return axios.get("http://localhost:5000/user/allusers", {
+  return axios.get("http://localhost:5000/api/user/all", {
     headers: {
       Authorization: `Bearer ${localStorage.getItem("token")}`,
     },

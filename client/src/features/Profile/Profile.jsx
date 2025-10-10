@@ -30,6 +30,11 @@ const Profile = () => {
         return <div className="loading">Loading profile...</div>;
     }
 
+    const handleLogout =  ()=>{
+        logout();
+        navigate('/');
+    }
+
     const getInitial = (name) => name?.charAt(0).toUpperCase();
 
     return (
@@ -96,7 +101,7 @@ const Profile = () => {
             </div>
 
             <div className="logut_container">
-                <button className="logout_btn" onClick={()=>logout()}>Logout</button>
+                <button className="logout_btn" onClick={handleLogout}>Logout</button>
             </div>
 
             <Footer/>

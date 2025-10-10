@@ -1,14 +1,27 @@
 import express from "express";
-import { getAllUsers, login, profile, register, updateProfile, updateRole } from "../controllers/AuthControllers.js";
-import { protect } from "../middlewares/protect.js";
+import {
+  register,
+  login,
+  getAllUsers,
+  profile,
+  updateProfile,
+  updateUserRole
+} from "../controllers/userController.js";
+import { protect } from "../middlewares/authMiddleware.js";
+
 
 const router = express.Router();
 
-router.post('/login',login);
-router.post('/register',register);
-router.get('/profile',protect,profile);
-router.put('/update-profile',protect,updateProfile);
-router.put('/update-role',protect,updateRole);
-router.get('/allusers',protect,getAllUsers);
+// Public routes
+router.post("/register", register);
+router.post("/login", login);
+
+// Protected routes
+router.get("/profile", protect, profile);
+router.put("/profile", protect, updateProfile);
+
+// // Admin only actions
+router.put("/role/:id", protect, updateUserRole);
+router.get("/all", protect, getAllUsers);
 
 export default router;
