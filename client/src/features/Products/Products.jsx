@@ -5,6 +5,7 @@ import bg from '../../assets/bg.jpeg'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { toast } from 'react-toastify'
+import ScrollReveal from '../ScrollRevealAnimation/ScrollReaveal'
 
 const Products = () => {
     const [products, setProducts] = useState([]);
@@ -35,28 +36,28 @@ const Products = () => {
                     </div>
                 </div>
             </header>
+            <ScrollReveal direction='up'>
+                <div className="products-container">
+                    {products.map((product) => (
+                        <div className="flip-card" key={product.id}>
+                            <div className="flip-card-inner">
+                                {/* Front Side */}
+                                <div className="flip-card-front">
+                                    <img src={"http://localhost:5000" + product.imgurl} alt={product.name} className="product-image" />
+                                    <h3 className="product-title">{product.name}</h3>
+                                </div>
 
-            <div className="products-container">
-                {products.map((product) => (
-                    <div className="flip-card" key={product.id}>
-                        <div className="flip-card-inner">
-                            {/* Front Side */}
-                            <div className="flip-card-front">
-                                <img src={"http://localhost:5000"+product.imgurl} alt={product.name} className="product-image" />
-                                <h3 className="product-title">{product.name}</h3>
-                            </div>
-
-                            {/* Back Side */}
-                            <div className="flip-card-back">
-                                <h4>About</h4>
-                                <p className="product-info">{product.info}</p>
-                                <button className="details-button">View Details</button>
+                                {/* Back Side */}
+                                <div className="flip-card-back">
+                                    <h4>About</h4>
+                                    <p className="product-info">{product.info}</p>
+                                    <button className="details-button">View Details</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                ))}
-            </div>
-
+                    ))}
+                </div>
+            </ScrollReveal>
 
             <Footer />
         </>

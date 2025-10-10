@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
-import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, useMap } from "react-leaflet";
 import L from "leaflet";
+import "leaflet-routing-machine";
 import "./map.css";
 
 const officeLocation = {
-  lat: 19.106048,
-  lng: 72.885623,
+  lat: 19.10648622237719,
+  lng: 72.88903565304773
 };
 
-// Default Leaflet marker icon
 const defaultIcon = new L.Icon({
   iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
   iconSize: [25, 41],
@@ -17,7 +17,6 @@ const defaultIcon = new L.Icon({
   shadowSize: [41, 41],
 });
 
-// Label icon positioned above the marker
 const createLabelIcon = (labelText) =>
   L.divIcon({
     className: "custom-label",
@@ -25,6 +24,27 @@ const createLabelIcon = (labelText) =>
     iconSize: [100, 30],
     iconAnchor: [50, -10],
   });
+
+const Routing = ({ from, to }) => {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!from || !to) return;
+
+    const routingControl = L.Routing.control({
+      waypoints: [L.latLng(from.lat, from.lng), L.latLng(to.lat, to.lng)],
+      routeWhileDragging: false,
+      show: false,
+      addWaypoints: false,
+      draggableWaypoints: false,
+      fitSelectedRoutes: true,
+    }).addTo(map);
+
+    return () => map.removeControl(routingControl);
+  }, [from, to, map]);
+
+  return null;
+};
 
 const MapWithMarkers = () => {
   const [userLocation, setUserLocation] = useState(null);
@@ -71,6 +91,7 @@ const MapWithMarkers = () => {
           <>
             <Marker position={userLocation} icon={defaultIcon} />
             <Marker position={userLocation} icon={createLabelIcon("You")} />
+            <Routing from={userLocation} to={officeLocation} />
           </>
         )}
       </MapContainer>

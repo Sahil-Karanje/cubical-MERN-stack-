@@ -9,7 +9,7 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="logo" onClick={() => navigate('/')}>
-        <img src={logo} alt="" />Cubical
+        <img src={logo} alt="" />tremSoft
       </div>
       <ul className={`nav-links ${isOpen ? "active" : ""}`}>
         <li><a href="/">Home</a></li>

@@ -19,7 +19,7 @@ export const getProfile = async () => {
 };
 
 export const getMessages = async () => {
-  return await axios.get(`http://localhost:5000/message`, {
+  return await axios.get(`http://localhost:5000/api/message/my`, {
     headers: {
       Authorization: `Bearer ${localStorage.getItem("token")}`,
     },

@@ -44,3 +44,13 @@ export const sendReplyService = async (id, reply) => {
 
   return result.rows[0];
 };
+
+export const getMessagesByUserService = async (userId) => {
+  const query = `
+    SELECT * FROM messages
+    WHERE userId = $1
+    ORDER BY created_at DESC;
+  `;
+  const result = await pool.query(query, [userId]);
+  return result.rows;
+};

@@ -3,6 +3,7 @@ import "./Auth.css";
 import { toast } from "react-toastify";
 import { login, register } from "./AuthApi";
 import { useNavigate } from "react-router-dom";
+import Navbar from "../Navbar/Navbar";
 
 const Auth = () => {
     const [isSignUp, setIsSignUp] = useState(false);
@@ -14,8 +15,7 @@ const Auth = () => {
 
     // Utility validation functions
     const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const validatePassword = (password) =>
-        /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{6,20}$/.test(password);
+    const validatePassword = (password) => /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{6,20}$/.test(password);
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -56,79 +56,20 @@ const Auth = () => {
     };
 
     return (
-        <div className="auth_wrapper">
-            <div className={`cont ${isSignUp ? "s--signup" : ""}`}>
-                {/* ---------- SIGN IN ---------- */}
-                <form className="form sign-in" onSubmit={handleLogin}>
-                    <h2>Welcome</h2>
-
-                    <label>
-                        <span>Email</span>
-                        <input
-                            type="email"
-                            value={loginData.email}
-                            onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
-                            required
-                            maxLength="50"
-                            placeholder="Enter your email"
-                        />
-                    </label>
-
-                    <label>
-                        <span>Password</span>
-                        <input
-                            type="password"
-                            value={loginData.password}
-                            onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
-                            required
-                            minLength="6"
-                            maxLength="20"
-                            placeholder="Enter password"
-                        />
-                    </label>
-
-                    <button type="submit" className="submit">
-                        Sign In
-                    </button>
-                </form>
-
-                {/* ---------- SIGN UP ---------- */}
-                <div className="sub-cont">
-                    <div className="img">
-                        <div className="img__text m--up">
-                            <h3>Don't have an account? Please Sign up!</h3>
-                        </div>
-                        <div className="img__text m--in">
-                            <h3>If you already have an account, just sign in.</h3>
-                        </div>
-                        <div className="img__btn" onClick={handleToggle}>
-                            <span className="m--up">Sign Up</span>
-                            <span className="m--in">Sign In</span>
-                        </div>
-                    </div>
-
-                    <form className="form sign-up" onSubmit={handleRegister}>
-                        <h2>Create your Account</h2>
-
-                        <label>
-                            <span>Name</span>
-                            <input
-                                type="text"
-                                value={signupData.name}
-                                onChange={(e) => setSignupData({ ...signupData, name: e.target.value })}
-                                required
-                                minLength="3"
-                                maxLength="30"
-                                placeholder="Enter your name"
-                            />
-                        </label>
+        <>
+            <Navbar />
+            <div className="auth_wrapper">
+                <div className={`cont ${isSignUp ? "s--signup" : ""}`}>
+                    {/* ---------- SIGN IN ---------- */}
+                    <form className="form sign-in" onSubmit={handleLogin}>
+                        <h2>Welcome</h2>
 
                         <label>
                             <span>Email</span>
                             <input
                                 type="email"
-                                value={signupData.email}
-                                onChange={(e) => setSignupData({ ...signupData, email: e.target.value })}
+                                value={loginData.email}
+                                onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
                                 required
                                 maxLength="50"
                                 placeholder="Enter your email"
@@ -139,22 +80,84 @@ const Auth = () => {
                             <span>Password</span>
                             <input
                                 type="password"
-                                value={signupData.password}
-                                onChange={(e) => setSignupData({ ...signupData, password: e.target.value })}
+                                value={loginData.password}
+                                onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
                                 required
                                 minLength="6"
                                 maxLength="20"
-                                placeholder="Create password"
+                                placeholder="Enter password"
                             />
                         </label>
 
                         <button type="submit" className="submit">
-                            Sign Up
+                            Sign In
                         </button>
                     </form>
+
+                    {/* ---------- SIGN UP ---------- */}
+                    <div className="sub-cont">
+                        <div className="img">
+                            <div className="img__text m--up">
+                                <h3>Don't have an account? Please Sign up!</h3>
+                            </div>
+                            <div className="img__text m--in">
+                                <h3>If you already have an account, just sign in.</h3>
+                            </div>
+                            <div className="img__btn" onClick={handleToggle}>
+                                <span className="m--up">Sign Up</span>
+                                <span className="m--in">Sign In</span>
+                            </div>
+                        </div>
+
+                        <form className="form sign-up" onSubmit={handleRegister}>
+                            <h2>Create your Account</h2>
+
+                            <label>
+                                <span>Name</span>
+                                <input
+                                    type="text"
+                                    value={signupData.name}
+                                    onChange={(e) => setSignupData({ ...signupData, name: e.target.value })}
+                                    required
+                                    minLength="3"
+                                    maxLength="30"
+                                    placeholder="Enter your name"
+                                />
+                            </label>
+
+                            <label>
+                                <span>Email</span>
+                                <input
+                                    type="email"
+                                    value={signupData.email}
+                                    onChange={(e) => setSignupData({ ...signupData, email: e.target.value })}
+                                    required
+                                    maxLength="50"
+                                    placeholder="Enter your email"
+                                />
+                            </label>
+
+                            <label>
+                                <span>Password</span>
+                                <input
+                                    type="password"
+                                    value={signupData.password}
+                                    onChange={(e) => setSignupData({ ...signupData, password: e.target.value })}
+                                    required
+                                    minLength="6"
+                                    maxLength="20"
+                                    placeholder="Create password"
+                                />
+                            </label>
+
+                            <button type="submit" className="submit">
+                                Sign Up
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
-        </div>
+        </>
     );
 };
 

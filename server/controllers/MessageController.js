@@ -1,6 +1,7 @@
 import {
   createMessageService,
   getAllMessagesService,
+  getMessagesByUserService,
   sendReplyService,
 } from "../services/messageServices.js";
 
@@ -68,5 +69,30 @@ export const sendReply = async (req, res) => {
     res
       .status(500)
       .json({ success: false, message: "Server error", error: error.message });
+  }
+};
+
+export const getUserMessages = async (req, res) => {
+  try {
+    const userId = req.user.id; // from protect middleware
+    const messages = await getMessagesByUserService(userId);
+
+    if (!messages.length) {
+      return res.status(404).json({
+        success: false,
+        message: "No messages found for this user",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: messages,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };

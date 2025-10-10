@@ -17,7 +17,7 @@ const Profile = () => {
                 const res = await getProfile();
                 setUser(res.data);
                 const messageRes = await getMessages();
-                setMessages(messageRes.data.messageData);
+                setMessages(messageRes.data.data);
             } catch (err) {
                 console.error("Failed to fetch profile", err);
             }
@@ -72,11 +72,11 @@ const Profile = () => {
                 <div className="messages-container">
                     {messages.length > 0 ? (
                         messages.map((msg) => (
-                            <div className="message-card" key={msg._id}>
+                            <div className="message-card" key={msg.id}>
                                 <div className="msg-header">
                                     <h4>{msg.subject}</h4>
                                     <span className="msg-date">
-                                        {new Date(msg.createdAt).toLocaleDateString()}
+                                        {new Date(msg.created_at).toLocaleDateString()}
                                     </span>
                                 </div>
 
