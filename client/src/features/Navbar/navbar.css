@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Licorice&family=Outfit:wght@100..900&family=Playwrite+DE+Grund+Guides&display=swap');
+
 .navbar {
   position: sticky;
   top: 0;
@@ -15,6 +17,14 @@
   font-size: 1.6rem;
   font-weight: bold;
   transition: ease-in-out 0.5s;
+}
+
+.logo span {
+  color: #44c1da;
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 200;
+  font-style: normal;
 }
 
 .logo:hover {

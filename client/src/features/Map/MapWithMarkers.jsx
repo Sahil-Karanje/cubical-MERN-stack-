@@ -5,7 +5,7 @@ import "leaflet-routing-machine";
 import "./map.css";
 
 const officeLocation = {
-  lat: 19.10648622237719,
+  lat: 19.10648622237719, 
   lng: 72.88903565304773
 };
 
